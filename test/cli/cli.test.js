@@ -37,7 +37,7 @@ function readFile(filePath) {
   return fs.readFileSync(filePath, 'utf8');
 }
 
-describe('svgforge-cli', () => {
+describe('svgforge', () => {
   describe('basic usage', () => {
     it('prints the version', async () => {
       const {stdout} = await execCli(['--version']);
@@ -50,7 +50,7 @@ describe('svgforge-cli', () => {
         const dest = path.join(dir, 'out');
         const {stderr} = await execCli(['--symbol', `--dest=${dest}`, ...svgFiles]);
 
-        assert.match(stderr, /^version\s+svgforge-cli \d+\.\d+\.\d+$/mu);
+        assert.match(stderr, /^version\s+svgforge \d+\.\d+\.\d+$/mu);
       });
     });
 

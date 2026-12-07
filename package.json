@@ -1,11 +1,11 @@
 {
   "name": "@svgforge/svgforge",
-  "version": "4.0.0",
+  "version": "4.0.1",
   "author": "svgforge (https://github.com/SpotlightOn)",
   "contributors": [
     "Joschi Kuphal <joschi@kuphal.net> (https://jkphl.is)"
   ],
-  "description": "SVG icon stack builder — A low-level Node.js module + cli that takes a collection of SVG files, optimizes them, and assembles them into reusable icon assets with matching stylesheet resources.",
+  "description": "SVG icon stack builder \u2014 A low-level Node.js module + cli that takes a collection of SVG files, optimizes them, and assembles them into reusable icon assets with matching stylesheet resources.",
   "homepage": "https://github.com/svgforge/svgforge",
   "repository": {
     "type": "git",

@@ -36,7 +36,7 @@ describe('formatSummary', () => {
       cliVersion: '3.1.0',
     });
 
-    assert.equal(lines.at(-1), 'version   svgforge-cli 3.1.0');
+    assert.equal(lines.at(-1), 'version   svgforge 3.1.0');
   });
 
   it('describes every active mode with its enabled options', () => {
