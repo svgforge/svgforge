@@ -52,22 +52,13 @@ jobs:
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
           echo "TAG=v$VERSION" >> "$GITHUB_ENV"
 
-      - name: Report publishing environment
-        run: |
-          echo "node $(node -v), npm $(npm -v)"
-          if [ -n "$ACTIONS_ID_TOKEN_REQUEST_URL" ]; then
-            echo "OIDC: id-token permission granted"
-          else
-            echo "OIDC: no id-token endpoint in environment"
-          fi
-
       - name: Publish to npm (trusted publishing)
         run: |
           if npm view "@svgforge/svgforge@${VERSION}" version >/dev/null 2>&1; then
             echo "@svgforge/svgforge@${VERSION} already exists on npm — skipping."
             exit 0
           fi
-          npm publish --access public --loglevel=verbose
+          npm publish --access public
 
       - name: Configure GitHub Packages authentication
         run: |
