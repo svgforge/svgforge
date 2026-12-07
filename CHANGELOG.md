@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Newer release notes are published on the GitHub release page: <https://github.com/svgforge/svgforge/releases>
 
+## 4.0.1 — Corrected status note and version label
+
+### Changed
+
+* README: corrected the project status note.
+* Removed the outdated `docs/roadmap.md`.
+
+### Fixed
+
+* The summary reports the `svgforge` version instead of the old `svgforge-cli` label.
+
 ## 4.0.0 — Integrated CLI, compatibility layer, manifest and recipes
 
 > 4.x is the last major release of svgforge; development continues in

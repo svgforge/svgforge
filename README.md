@@ -2,16 +2,6 @@
 
 [![npm version][npm-image]][npm-url] [![release][release-image]][release-url] [![Build Status][ci-image]][ci-url] [![Coverage Status][coveralls-image]][coveralls-url] [![npm downloads][npm-downloads]][npm-url] [![Socket][socket-image]][socket-url] [![license][license-image]][license-url]
 
-> **svgforge is winding down.** Version **4.x is the last major release** of this project.
-> It was built to stay **API-compatible with 3.x** — the old callback API, `add()` file
-> objects and the `@resvg/resvg-js` dimension fallback keep working (deprecated parts just
-> log a warning), so upgrading from 3.x should not require code changes.
->
-> Development has moved to **[svgforge-ng](https://github.com/svgforge/svgforge-ng)**, a
-> ground-up rewrite that solves the architectural problems of this codebase. It is a new
-> project with its own API. **If you are starting today, please try svgforge-ng instead of
-> adopting 4.x**, and test it so the successor can improve before it stabilizes.
-
 svgforge is a low-level [Node.js](https://nodejs.org/) module and CLI that **takes a bunch of [SVG](https://www.w3.org/TR/SVG/) files**, optimizes them and bakes them into **SVG sprites** of several types:
 
 * **view**: tiled sprites with **pre-defined `<view>` elements**, useful for foreground images via [SVG fragment identifiers](https://css-tricks.com/svg-fragment-identifiers-work/),
@@ -20,6 +10,14 @@ svgforge is a low-level [Node.js](https://nodejs.org/) module and CLI that **tak
 * **defs**: sprites using the **`<defs>` element**, the same technique as `<symbol>`, but with the `viewBox` duplicated on every `<use>`.
 
 You can explore the API with [DeepWiki](https://deepwiki.com/svgforge/svgforge), which can also help you create a configuration file or short script for building the icons. There is also a Github page, with some [tutorials how to use svgforge](https://svgforge.github.io) and related projects.
+
+> **This is the last major release of this codebase.** svgforge 4.x continues to receive
+> **maintenance releases**.
+>
+> New development happens in **[svgforge-ng](https://github.com/svgforge/svgforge-ng)** — a
+> ground-up rewrite that solves the architectural problems of this codebase, with its own API.
+> Please consider migrating to `svgforge-ng` and help shape it before it stabilizes. The
+> required changes are small.
 
 **Compatibility with svg-sprite**
 
@@ -44,7 +42,6 @@ The code was originally based on [svg-sprite](https://github.com/svg-sprite/svg-
   * [Tweaking and adding output formats](docs/templating.md)
 * [Command line usage](#command-line-usage)
 * [Known problems / To-do](#known-problems--to-do)
-  * [Roadmap](docs/roadmap.md)
 * [Changes compared to svg-sprite](#changes-compared-to-svg-sprite)
 * [Changelog](CHANGELOG.md)
 * [Legal](#legal)
@@ -392,8 +389,6 @@ the additions and the small edge cases that changed.
 ## Known problems / To-do
 
 * SVGO does not minify element IDs when there are `<style>` or `<script>` elements contained in the file
-
-See [`docs/roadmap.md`](docs/roadmap.md) for open 4.0 release candidates and decisions.
 
 
 ## Changelog
