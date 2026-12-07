@@ -9,14 +9,18 @@ Newer release notes are published on the GitHub release page: <https://github.co
 
 ## Unreleased
 
+> 4.x is the last major release of svgforge; development continues in
+> [svgforge-ng](https://github.com/svgforge/svgforge-ng). The breaking changes originally
+> planned for this release were reverted into a compatibility layer, so upgrading from
+> 3.x should not require code changes.
+
 - Integrate the command line interface into the package (`svgforge` binary, CLI docs and tests).
-- Replace vinyl file objects with plain file objects in the public API and remove the `vinyl` dependency (breaking).
-- Make `@resvg/resvg-js` an optional peer dependency; install it explicitly to enable the dimension fallback for SVGs without `viewBox` or `width`/`height` (breaking).
-- Make `compile()` and `getShapes()` Promise-only; remove callback arguments and the `compileAsync()` alias (breaking).
-- Add named exports: `createSpriter`, `SVGSpriter`, and error classes (`ArgumentError`, `DimensionsCalculationError`, `NotPermittedError`, `XmlFixingError`).
+- Replace the `vinyl` dependency with a built-in `SpriteFile` class exposing a vinyl-compatible property surface (`path`, `base`, `cwd`, `relative`, `dirname`, `basename`, `extname`, `stem`, `contents`, `source`, `stat`, `isBuffer()`, `isNull()`, `isStream()`, `getContents()`, `clone()`). Compiled results and shape files are `SpriteFile` instances; legacy vinyl-shaped objects are still accepted by `add()`. Note: results are no longer `instanceof Vinyl`.
+- Keep `@resvg/resvg-js` as a required peer dependency so the dimension fallback stays auto-installed and behaves as in 3.x.
+- `compile()` and `getShapes()` now return Promises; the callback form and the `compileAsync()` alias are deprecated and log a warning but keep working.
+- Add named exports: `createSpriter`, `SVGSpriter`, `SpriteFile`, and error classes (`ArgumentError`, `DimensionsCalculationError`, `NotPermittedError`, `XmlFixingError`).
 - Expose `limit`, `dimensionSkipped`, and `errorSkipped` as read-only spriter getters.
-- Ship TypeScript declarations (`types` field and package export type conditions).
-- Remove the `./utils` package subpath export; export `writeFiles()` and `isResvgAvailable()` from the main entry. (breaking)
+- Ship TypeScript declarations (`types` field and package export type conditions), including the `./utils` subpath types.
 - Add `mode.<mode>.manifest` to write a JSON manifest per sprite mode.
 - Add CLI options: `--json`, `--dry-run`, `--watch`, `--ignore`, `--filter`, `--<mode>-manifest`, and JS/ESM `--config` files.
 - Add SVGO `preset` support (`safe`, `default`, `aggressive`) in `shape.transform`.
@@ -24,6 +28,11 @@ Newer release notes are published on the GitHub release page: <https://github.co
 - Add `shape.dedupe` to skip shapes with identical SVG content.
 - Add built-in Vento template recipes: `tmpl/common/manifest.json.vto`, `tmpl/common/icons.ts.vto`, `tmpl/common/icons.js.vto`, `tmpl/common/icons.cjs.vto`, `tmpl/common/icons.d.ts.vto`, and `tmpl/common/sprite.css-vars.vto`.
 - Warn on unknown top-level config keys and invalid mode configurations.
+
+### Deprecated
+
+- The `compile(cb)` / `compile(config, cb)` and `getShapes(dest, cb)` callback forms and the `compileAsync()` alias — use the returned Promises.
+- The `./utils` subpath export — use the main-entry exports (`writeFiles`, `isResvgAvailable`, `SpriteFile`).
 
 ## 3.2.0 — Native test suite, stricter example option
 

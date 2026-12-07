@@ -163,6 +163,8 @@ Promise resolving to an object with:
 * **result** `{Object}` — Directory of generated resources ([see below](#compilation-example))
 * **data** `{Object}` — Templating variables passed to [Vento](https://vento.js.org) for rendering the resources (see [sprite & shape variables](templating.md#sprite--shape-variables) for details)
 
+> **Deprecated:** The historical callback form `spriter.compile([config, ](error, result, data) => {…})` and the `compileAsync()` alias are still supported but log a deprecation warning. Use the returned Promise.
+
 ##### Compilation example
 
 Depending on the particular mode and render configuration, quite a lot of resources might be generated during a single compilation run. To understand the way *svgforge* returns these resources, please have a look at the following example:
@@ -194,7 +196,7 @@ The spriter is instructed to create a symbol sprite along with the accompanying 
 
 For each configured output mode (`symbol` in the example), the `result` object holds an item containing the resources generated for this particular mode. There is always a `sprite` resource (obviously) and possibly an `example` resource for the demo HTML document (if configured). For the output modes with stylesheet rendering (the [defs, symbol, view and stack modes](configuration.md#defs--symbol-mode)), there are additional items named after the configured [rendering configurations](configuration.md#rendering-configurations) (`css` in the example).
 
-The resources are returned as file objects with `base`, `path`, `contents` and `relative` properties. Have a look above for an [example of how to write these files to disk](#example-using-glob-and-file-objects).
+The resources are returned as `SpriteFile` objects (a vinyl-compatible file object with `base`, `path`, `contents`, `relative`, `basename`, `extname`, `stem` etc.). Have a look above for an [example of how to write these files to disk](#example-using-glob-and-file-objects).
 
 #### SVGSpriter.getShapes([ dest ])
 
@@ -207,6 +209,8 @@ The resources are returned as file objects with `base`, `path`, `contents` and `
 ##### Returns
 
 Promise resolving to an array of file objects carrying the intermediate SVGs.
+
+> **Deprecated:** The historical callback form `spriter.getShapes([dest, ](error, files) => {…})` is still supported but logs a deprecation warning. Use the returned Promise.
 
 ##### Shape access example
 

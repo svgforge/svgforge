@@ -47,6 +47,10 @@
       "types": "./types/index.d.ts",
       "default": "./lib/index.js"
     },
+    "./utils": {
+      "types": "./types/utils.d.ts",
+      "default": "./lib/svgforge/utils/index.js"
+    },
     "./lib/svg-sprite/utils/index.js": {
       "types": "./types/utils.d.ts",
       "default": "./lib/svgforge/utils/index.js"
@@ -79,11 +83,6 @@
   },
   "peerDependencies": {
     "@resvg/resvg-js": "^2.6.2"
-  },
-  "peerDependenciesMeta": {
-    "@resvg/resvg-js": {
-      "optional": true
-    }
   },
   "devDependencies": {
     "eslint-plugin-jsdoc": "^65.5.1",

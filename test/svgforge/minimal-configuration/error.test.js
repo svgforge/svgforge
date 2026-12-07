@@ -32,14 +32,20 @@ describe('svg-sprite: errors', () => {
     }, TestError);
   });
 
-  it('should throw a clear error when callback form is used', () => {
-    assert.throws(
-      () => spriter.compile(() => {}),
-      error => {
-        assert.strictEqual(error.name, 'ArgumentError');
-        assert.match(error.message, /callback arguments are no longer supported/u);
-        return true;
-      },
-    );
+  it('should pass errors to the deprecated callback form', async () => {
+    const error = await new Promise(resolve => {
+      spriter.compile(callbackError => resolve(callbackError));
+    });
+
+    assert.ok(error instanceof TestError);
+  });
+
+  it('should return a promise even when the deprecated callback form is used', async () => {
+    let returned;
+    await new Promise(resolve => {
+      returned = spriter.compile(() => resolve());
+    });
+
+    assert.ok(returned instanceof Promise);
   });
 });

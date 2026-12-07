@@ -1,5 +1,15 @@
 # svgforge
 
+> **svgforge is winding down.** Version **4.x is the last major release** of this project.
+> It was built to stay **API-compatible with 3.x** — the old callback API, `add()` file
+> objects and the `@resvg/resvg-js` dimension fallback keep working (deprecated parts just
+> log a warning), so upgrading from 3.x should not require code changes.
+>
+> Development has moved to **[svgforge-ng](https://github.com/svgforge/svgforge-ng)**, a
+> ground-up rewrite that solves the architectural problems of this codebase. It is a new
+> project with its own API. **If you are starting today, please try svgforge-ng instead of
+> adopting 4.x**, and test it so the successor can improve before it stabilizes.
+
 [![npm version][npm-image]][npm-url] [![Build Status][ci-image]][ci-url] [![Coverage Status][coveralls-image]][coveralls-url] [![npm downloads][npm-downloads]][npm-url] [![Socket][socket-image]][socket-url]
 
 svgforge is a low-level [Node.js](https://nodejs.org/) module and CLI that **takes a bunch of [SVG](https://www.w3.org/TR/SVG/) files**, optimizes them and bakes them into **SVG sprites** of several types:
@@ -48,7 +58,8 @@ To install *svgforge* in your project, run:
 npm install @svgforge/svgforge
 ```
 
-The [`@resvg/resvg-js`](https://www.npmjs.com/package/@resvg/resvg-js) peer dependency is
+The [`@resvg/resvg-js`](https://www.npmjs.com/package/@resvg/resvg-js) peer dependency
+(auto-installed by npm/pnpm) is
 only used for an edge case: SVGs that have **neither** a `viewBox` **nor**
 `width`/`height` attributes — which is unusual, as SVG tools almost always write a
 `viewBox`. Those shapes get their dimensions from rendering the image; if the package is
@@ -346,26 +357,37 @@ Useful flags: `--json`, `--dry-run`, `--watch`, `--ignore`, `--filter`, and `--c
 
 ## Migrating to 4.0
 
-4.0 is a breaking release. The main migration steps:
+4.x is the final major line and stays **API-compatible with 3.x**. The classic 2.x/3.x
+call patterns keep working (deprecated parts only log a warning); the notes below describe
+the additions and the small edge cases that changed.
 
-- **Node.js**: requires Node `>=24` and is ESM-only.
-- **Compile API**: `compile()` and `getShapes()` return Promises. Callback arguments and `compileAsync()` were removed.
+- **Compile/shape API**: `compile()` and `getShapes()` now **return Promises**. The callback
+  form (`compile(cb)`, `compile(config, cb)`, `getShapes(dest, cb)`) and `compileAsync()`
+  still work but are deprecated and log a warning. Prefer:
 
   ```js
-  // Before
-  spriter.compile(config, (error, result, data) => { /* ... */ });
-
-  // After
+  // Recommended (Promise)
   const {result, data} = await spriter.compile(config);
   const shapes = await spriter.getShapes();
+
+  // Still supported (deprecated)
+  spriter.compile(config, (error, result, data) => { /* ... */ });
   ```
 
-- **File objects**: plain `{base, path, contents}` objects replace vinyl. `contents` is a `Buffer`.
-- **Optional resvg**: install `@resvg/resvg-js` explicitly if you rely on the dimension fallback for SVGs without `width`/`height`/`viewBox`. Missing dimensions are skipped with a warning; check `spriter.dimensionSkipped` or the `shape-skipped` event.
+- **File objects**: the `vinyl` dependency is gone, replaced by a built-in `SpriteFile`
+  class with a **vinyl-compatible property surface** (`path`, `base`, `relative`,
+  `basename`, `extname`, `stem`, `contents`, `cwd`, `source`, `stat`, plus
+  `isBuffer()`/`isNull()`/`isStream()`/`getContents()`/`clone()`). Plain `{base, path,
+  contents}` objects and legacy vinyl-shaped objects are both still accepted by `add()`.
+  The only behavior that changed: results are no longer `instanceof Vinyl` — check the
+  properties instead. `SpriteFile` is exported for `instanceof` checks in new code.
+- **resvg dimension fallback**: `@resvg/resvg-js` is a peer dependency (auto-installed by
+  npm/pnpm) used only for SVGs with **neither** `viewBox` **nor** `width`/`height`. When it
+  is genuinely unavailable those shapes are skipped with a warning instead of crashing;
+  check `isResvgAvailable()`, `spriter.dimensionSkipped` or the `shape-skipped` event.
 - **CLI**: the `svgforge` binary ships with `@svgforge/svgforge`; no separate CLI package is required for normal use.
-- **Exports**: default export remains the `createSpriter` factory (also `new`-compatible). Named exports are available: `createSpriter`, `SVGSpriter`, error classes, `writeFiles()`, and `isResvgAvailable()`. TypeScript declarations ship with the package.
+- **Exports**: default export remains the `createSpriter` factory (also `new`-compatible). Named exports are available: `createSpriter`, `SVGSpriter`, `SpriteFile`, error classes, `writeFiles()`, and `isResvgAvailable()`. The `./utils` subpath is retained for compatibility. TypeScript declarations ship with the package.
 - **New features**: per-mode `manifest` output, `shape.dedupe`, `shape.accessibility.autoTitle` (default on), SVGO `preset`s, built-in Vento template recipes, and CLI `--json/--dry-run/--watch/--ignore/--filter/--config` (JSON or JS/ESM).
-- **Legacy alias**: `./lib/svg-sprite/utils/index.js` remains available in 4.0 for migration compatibility.
 
 ## Known problems / To-do
 
@@ -402,7 +424,7 @@ This is a fork of [svg-sprite](https://github.com/svg-sprite/svg-sprite) 3.0.0rc
 * Improved example templates with copy id button for each icon, using a `twig`-like syntax.
 * Finally all tests are fixed with over 90% coverage and use [Node.js's native test runner](https://nodejs.org/api/test.html) instead of Jest
 * The CLI now has tests.
-* 4.0 API cleanup: `compile()`/`getShapes()` are Promise-only (callback form and `compileAsync` removed), vinyl file objects replaced by plain file objects, and `@resvg/resvg-js` is an optional peer dependency.
+* 4.0 compat: `compile()`/`getShapes()` return Promises (the callback form and `compileAsync()` remain as deprecated aliases), and the `vinyl` dependency was replaced by the built-in vinyl-compatible `SpriteFile` class. See [Migrating to 4.0](#migrating-to-40).
 * 4.0 DX: named exports (`createSpriter`, `SVGSpriter`, error classes), public stats getters (`limit`, `dimensionSkipped`, `errorSkipped`), and TypeScript declarations.
 
 It comes with a set of [Vento](https://vento.js.org) templates for creating stylesheets in good ol' [CSS](https://www.w3.org/Style/CSS/). Tweaking the templates or even adding your own **custom output format** is really easy, just as switching on the generation of an **HTML example document** along with your sprite.

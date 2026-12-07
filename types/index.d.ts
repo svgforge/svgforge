@@ -1,12 +1,41 @@
 /* eslint-disable unicorn/prefer-event-target -- SVGSpriter extends EventEmitter in the JS implementation. */
+/* eslint-disable @typescript-eslint/no-restricted-types -- Declarations mirror the runtime vinyl-compatible API, where a missing file body or successful callback run is null. */
 import {EventEmitter} from 'node:events';
 
-export type SpriteFile = {
-  base: string;
-  path: string;
-  contents: Uint8Array;
-  readonly relative: string;
+export type SpriteFileInit = {
+  cwd?: string;
+  base?: string;
+  path?: string;
+  contents?: Uint8Array | string | null;
+  source?: unknown;
+  stat?: unknown;
 };
+
+/**
+ File object with a vinyl-compatible property surface
+*/
+export declare class SpriteFile {
+  cwd: string;
+  base?: string;
+  path: string;
+  contents: Uint8Array | null;
+  source: unknown;
+  stat: unknown;
+  readonly relative: string;
+  readonly dirname: string;
+  readonly basename: string;
+  readonly extname: string;
+  readonly stem: string;
+  constructor(init?: SpriteFileInit);
+  isBuffer(): boolean;
+  isNull(): boolean;
+  isStream(): boolean;
+  getContents(): Uint8Array | null;
+  clone(): SpriteFile;
+}
+
+export type CompileCallback = (error: Error | null, result?: Record<string, CompileModeResult>, data?: Record<string, unknown>) => void;
+export type ShapesCallback = (error: Error | null, files?: SpriteFile[]) => void;
 
 export type CompileModeResult = Record<string, SpriteFile>;
 export type CompileResult = {
@@ -169,9 +198,13 @@ export declare class SVGSpriter extends EventEmitter {
   readonly dimensionSkipped: number;
   readonly errorSkipped: number;
   constructor(config?: SVGSpriterConfig);
-  add(file?: FileLike | string, name?: string, svg?: Uint8Array | string): this;
-  compile(config?: ModeMap): Promise<CompileResult>;
-  getShapes(dest?: string): Promise<SpriteFile[]>;
+  add(file?: FileLike | SpriteFile | string, name?: string, svg?: Uint8Array | string): this;
+  compile(config?: ModeMap | CompileCallback, cb?: CompileCallback): Promise<CompileResult>;
+  /**
+    @deprecated Since 4.0 — `compile()` returns a Promise; use it directly.
+  */
+  compileAsync(config?: ModeMap): Promise<CompileResult>;
+  getShapes(dest?: string | ShapesCallback, cb?: ShapesCallback): Promise<SpriteFile[]>;
   info(...args: unknown[]): void;
   verbose(...args: unknown[]): void;
   debug(...args: unknown[]): void;
