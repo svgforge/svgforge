@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write # OIDC for npm trusted publishing
 
 env:
   FORCE_COLOR: 2
@@ -16,8 +17,6 @@ jobs:
   publish:
     name: Publish unstable build to npm
     runs-on: ubuntu-latest
-    env:
-      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
     steps:
       - name: Clone repository
         uses: actions/checkout@v7
@@ -45,8 +44,5 @@ jobs:
           SHA=$(git rev-parse --short HEAD)
           npm pkg set version="${BASE}-unstable.$(date +%Y%m%d%H%M).${SHA}"
 
-      - name: Configure npm authentication
-        run: echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > ~/.npmrc
-
-      - name: Publish to npm (unstable tag)
-        run: pnpm publish --no-git-checks --tag next --access public
+      - name: Publish to npm (unstable tag, trusted publishing)
+        run: npm publish --tag next --access public

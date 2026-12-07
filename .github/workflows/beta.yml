@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write # OIDC for npm trusted publishing
 
 env:
   FORCE_COLOR: 2
@@ -16,8 +17,6 @@ jobs:
   publish:
     name: Publish beta build to npm
     runs-on: ubuntu-latest
-    env:
-      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
     steps:
       - name: Clone repository
         uses: actions/checkout@v7
@@ -54,8 +53,5 @@ jobs:
           echo "Publishing $NEXT"
           npm pkg set version="$NEXT"
 
-      - name: Configure npm authentication
-        run: echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > ~/.npmrc
-
-      - name: Publish to npm (beta tag)
-        run: pnpm publish --no-git-checks --tag beta --access public
+      - name: Publish to npm (beta tag, trusted publishing)
+        run: npm publish --tag beta --access public
