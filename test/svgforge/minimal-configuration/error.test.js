@@ -28,17 +28,24 @@ describe('svg-sprite: errors', () => {
 
   it('should throw error if compilation has failed in async mode', async t => {
     await assert.rejects(async () => {
-      await spriter.compileAsync();
+      await spriter.compile();
     }, TestError);
   });
 
-  it('should throw error if compilation has failed in callback mode', async t => {
-    await new Promise(resolve => {
-      spriter.compile(error => {
-        assert.ok(error instanceof TestError);
-
-        resolve();
-      });
+  it('should pass errors to the deprecated callback form', async () => {
+    const error = await new Promise(resolve => {
+      spriter.compile(callbackError => resolve(callbackError));
     });
+
+    assert.ok(error instanceof TestError);
+  });
+
+  it('should return a promise even when the deprecated callback form is used', async () => {
+    let returned;
+    await new Promise(resolve => {
+      returned = spriter.compile(() => resolve());
+    });
+
+    assert.ok(returned instanceof Promise);
   });
 });
