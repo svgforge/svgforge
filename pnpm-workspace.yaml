@@ -1,4 +1,7 @@
 autoInstallPeers: false
+overrides:
+  cross-spawn: ^7.1.0
+
 allowBuilds:
   playwright-chromium: true
   unrs-resolver: true
