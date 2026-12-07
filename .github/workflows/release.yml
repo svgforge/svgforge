@@ -13,13 +13,13 @@ env:
 permissions:
   contents: write
   packages: write # Publish to GitHub Packages
+  id-token: write # OIDC for npm trusted publishing
 
 jobs:
   publish:
     name: Publish to npm and GitHub
     runs-on: ubuntu-latest
     env:
-      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - name: Clone repository
@@ -45,11 +45,14 @@ jobs:
             exit 1
           fi
 
-      - name: Configure npm authentication
-        run: echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > ~/.npmrc
-
-      - name: Publish to npm
-        run: pnpm publish --no-git-checks --access public
+      - name: Publish to npm (trusted publishing)
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          if npm view "@svgforge/svgforge@${VERSION}" version >/dev/null 2>&1; then
+            echo "@svgforge/svgforge@${VERSION} already exists on npm — skipping."
+            exit 0
+          fi
+          npm publish --access public
 
       - name: Configure GitHub Packages authentication
         run: |
@@ -57,10 +60,21 @@ jobs:
           echo "@svgforge:registry=https://npm.pkg.github.com" >> ~/.npmrc
 
       - name: Publish to GitHub Packages
-        run: pnpm publish --no-git-checks --access public --registry=https://npm.pkg.github.com
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          if npm view "@svgforge/svgforge@${VERSION}" version \
+            --registry=https://npm.pkg.github.com >/dev/null 2>&1; then
+            echo "@svgforge/svgforge@${VERSION} already exists on GitHub Packages — skipping."
+            exit 0
+          fi
+          npm publish --access public --registry=https://npm.pkg.github.com
 
       - name: Create GitHub release
         run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            echo "Release ${GITHUB_REF_NAME} already exists — skipping."
+            exit 0
+          fi
           VERSION="${GITHUB_REF_NAME#v}"
           NOTES_FILE="release-notes.md"
           awk -v ver="$VERSION" '

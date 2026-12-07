@@ -1,5 +1,7 @@
 # svgforge
 
+[![npm version][npm-image]][npm-url] [![release][release-image]][release-url] [![Build Status][ci-image]][ci-url] [![Coverage Status][coveralls-image]][coveralls-url] [![npm downloads][npm-downloads]][npm-url] [![Socket][socket-image]][socket-url] [![license][license-image]][license-url]
+
 > **svgforge is winding down.** Version **4.x is the last major release** of this project.
 > It was built to stay **API-compatible with 3.x** — the old callback API, `add()` file
 > objects and the `@resvg/resvg-js` dimension fallback keep working (deprecated parts just
@@ -9,8 +11,6 @@
 > ground-up rewrite that solves the architectural problems of this codebase. It is a new
 > project with its own API. **If you are starting today, please try svgforge-ng instead of
 > adopting 4.x**, and test it so the successor can improve before it stabilizes.
-
-[![npm version][npm-image]][npm-url] [![Build Status][ci-image]][ci-url] [![Coverage Status][coveralls-image]][coveralls-url] [![npm downloads][npm-downloads]][npm-url] [![Socket][socket-image]][socket-url]
 
 svgforge is a low-level [Node.js](https://nodejs.org/) module and CLI that **takes a bunch of [SVG](https://www.w3.org/TR/SVG/) files**, optimizes them and bakes them into **SVG sprites** of several types:
 
@@ -436,6 +436,12 @@ Copyright © 2026 svgforge. *svgforge* is licensed under the terms of the [MIT l
 [npm-url]: https://www.npmjs.com/package/@svgforge/svgforge
 
 [npm-image]: https://img.shields.io/npm/v/@svgforge/svgforge?logo=npm&logoColor=fff
+
+[release-url]: https://github.com/svgforge/svgforge/releases
+[release-image]: https://img.shields.io/github/v/release/svgforge/svgforge?label=release&logo=github
+
+[license-url]: https://github.com/svgforge/svgforge/blob/main/LICENSE
+[license-image]: https://img.shields.io/npm/l/@svgforge/svgforge
 
 [npm-downloads]: https://img.shields.io/npm/dm/@svgforge/svgforge
 
