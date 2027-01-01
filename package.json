@@ -88,7 +88,7 @@
     "eslint-plugin-jsdoc": "^65.5.1",
     "husky": "^9.1.7",
     "pixelmatch": "^8.0.0",
-    "playwright-chromium": "^1.65.1",
+    "playwright-chromium": "^1.66.1",
     "pngjs": "^7.0.0",
     "xo": "^5.0.1"
   }
