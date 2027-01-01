@@ -85,7 +85,7 @@
     "@resvg/resvg-js": "^2.6.2"
   },
   "devDependencies": {
-    "eslint-plugin-jsdoc": "^65.5.1",
+    "eslint-plugin-jsdoc": "^65.11.0",
     "husky": "^9.1.7",
     "pixelmatch": "^8.0.0",
     "playwright-chromium": "^1.65.1",
